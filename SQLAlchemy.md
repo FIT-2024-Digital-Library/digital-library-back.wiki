@@ -58,3 +58,32 @@ Column('name', String(length=30), table=<user_account>)
 
 > [!note]
 > Справочная информация и документация API для [MetaData](https://docs.sqlalchemy.org/en/20/core/metadata.html#sqlalchemy.schema.MetaData), [Table](https://docs.sqlalchemy.org/en/20/core/metadata.html#sqlalchemy.schema.Table) и [Column](https://docs.sqlalchemy.org/en/20/core/metadata.html#sqlalchemy.schema.Column) находится в [Describing Databases with MetaData](https://docs.sqlalchemy.org/en/20/core/metadata.html). Справочная документация по типам данных находится в [SQL Datatype Objects](https://docs.sqlalchemy.org/en/20/core/types.html).
+
+## Объявление простых ограничений
+
+Первый столбец в примере user_table включает параметр Column.primary_key, который является сокращённым способом указания на то, что этот столбец должен быть частью первичного ключа для этой таблицы. Сам первичный ключ обычно объявляется неявно и представлен конструкцией PrimaryKeyConstraint, которую мы можем увидеть в атрибуте Table.primary_key объекта Table.
+
+```python
+>>> user_table.primary_key
+PrimaryKeyConstraint(Column('id', Integer(), table=<user_account>, primary_key=True, nullable=False))
+```
+
+Ограничение, которое обычно объявляется явно, — это объект ForeignKeyConstraint, соответствующий ограничению внешнего ключа в базе данных. Когда мы объявляем таблицы, которые связаны друг с другом, SQLAlchemy использует наличие этих объявлений ограничений внешнего ключа не только для того, чтобы они были включены в операторы CREATE для базы данных, но и для помощи в построении SQL-выражений.
+
+Ограничение ForeignKeyConstraint, которое включает только один столбец в целевой таблице, обычно объявляется с использованием сокращённой нотации на уровне столбца через объект ForeignKey. Ниже мы объявляем вторую таблицу address, которая будет иметь ограничение внешнего ключа, ссылающееся на таблицу user:
+
+```python
+>>> from sqlalchemy import ForeignKey
+>>> address_table = Table(
+...     "address",
+...     metadata_obj,
+...     Column("id", Integer, primary_key=True),
+...     Column("user_id", ForeignKey("user_account.id"), nullable=False),
+...     Column("email_address", String, nullable=False),
+... )
+```
+
+В таблице выше также присутствует третий вид ограничения, которое в SQL называется ограничением "NOT NULL", что обозначается с помощью параметра Column.nullable
+
+> [!note]
+> При использовании объекта ForeignKey в определении столбца мы можем опустить тип данных для этого столбца; он автоматически выводится из типа данных связанного столбца, в приведённом выше примере — это тип данных Integer столбца user_account.id
