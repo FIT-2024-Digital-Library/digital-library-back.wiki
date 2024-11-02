@@ -1,8 +1,11 @@
 ## Docker Compose VS Docker-compose
 
-> Source: https://forums.docker.com/t/docker-compose-vs-docker-compose/137884
+> Sources: 
+> - https://forums.docker.com/t/docker-compose-vs-docker-compose/137884
+> - https://docs.docker.com/compose/intro/history/
+<br>
 
-**Docker-compose (с дефисом)** (как инструмент `docker-compose`) изначально был создан сторонней компанией, а не авторами Docker. Он был разработан на языке Python компанией **Orchard** для упрощения управления многоконтейнерными приложениями. Docker приобрел Orchard и интегрировал `docker-compose` в свою экосистему как официальный проект. При этом [docker-compose](https://github.com/docker/compose/tree/v1) — является самостоятельным инструментом, предоставляемым как отдельный бинарный файл `docker-compose`. Его нужно устанавливать отдельно от Docker.
+**Docker-compose (с дефисом)** (как инструмент `docker-compose`) изначально был создан сторонней компанией, а не авторами Docker. Он был разработан на языке Python компанией Orchard для упрощения управления многоконтейнерными приложениями. Docker приобрел Orchard и интегрировал `docker-compose` в свою экосистему как официальный проект. При этом [docker-compose](https://github.com/docker/compose/tree/v1) — является самостоятельным инструментом, предоставляемым как отдельный бинарный файл `docker-compose`. Его нужно устанавливать отдельно от Docker.
 
 **Docker compose (без дефиса)** — это новая версия команды, которая теперь интегрирована непосредственно в Docker CLI. Начиная с Docker 1.27 (в версии Docker Engine 20.10), команда **docker compose** уже не требует отдельной установки. Теперь она считается частью Docker и доступна через `docker` CLI. При этом Docker compose разработан на языке Go.
 
