@@ -2,6 +2,54 @@
 
 > https://docs.docker.com/engine/install/
 
+## Docker compose Quickstart
+
+> Sources:
+> - https://docs.docker.com/compose/gettingstarted/
+> - https://www.docker.com/blog/how-to-use-the-postgres-docker-official-image/
+
+**Docker** — это платформа для разработки, доставки и эксплуатации приложений в контейнерах. Контейнеры позволяют упаковывать приложения со всеми необходимыми зависимостями в единую стандартизированную единицу, что обеспечивает изоляцию и повторяемость окружения в любой среде.
+
+**Docker Compose** — инструмент для определения и запуска многоконтейнерных Docker приложений. С его помощью вы можете описать все компоненты вашего приложения в файле compose.yaml и запустить их одной командой. Docker Compose упрощает управление множеством контейнеров, позволяя определить зависимости и настройки сети, а также легко настраивать параметры окружения.
+
+### Обзор структуры Docker Compose файла
+
+**Пример:**
+```yaml
+services:
+  postgres:
+    image: postgres:latest
+    container_name: postgres_container
+    environment:
+      POSTGRES_USER: postgres_user
+      POSTGRES_PASSWORD: postgres_password
+      POSTGRES_DB: postgres_db
+    ports:
+      - "5430:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres_user -d postgres_db" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  db_data:
+    driver: local
+```
+
+**Объяснение:**
+- image: используемая Docker-образ PostgreSQL, в данном случае postgres:latest.
+- container_name: имя контейнера, в котором будет запущен PostgreSQL.
+- environment: переменные окружения для настройки PostgreSQL (пользователь, пароль, имя базы данных - не забудьте указать свои).
+- ports: проброс портов, где "5430:5432" означает, что порт PostgreSQL внутри контейнера (5432) проброшен на порт хоста (5430). Это значит что для подключения к постгрес нужно будет прописывать порт 5430.
+- volumes: монтируем docker том db_data внутрь контейнера для сохранения данных PostgreSQL.
+- healthcheck: проверка состояния PostgreSQL с использованием pg_isready.
+- volumes/db_data: определяет том db_data, который используется для постоянного хранения данных PostgreSQL.
+
+
 ## Docker Compose VS Docker-compose
 
 > Sources: 
