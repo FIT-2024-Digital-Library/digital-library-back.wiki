@@ -4,6 +4,7 @@
 
 ## Docker compose Quickstart
 
+> [!note]
 > Sources:
 > - https://docs.docker.com/compose/gettingstarted/
 > - https://www.docker.com/blog/how-to-use-the-postgres-docker-official-image/
@@ -49,9 +50,19 @@ volumes:
 - healthcheck: проверка состояния PostgreSQL с использованием pg_isready.
 - volumes/db_data: определяет том db_data, который используется для постоянного хранения данных PostgreSQL.
 
+## MinIO Deploy
+
+> [!note]
+> Sources:
+> - https://citizix.com/how-to-run-minio-in-docker-and-docker-compose/
+> - https://min.io/docs/minio/linux/reference/minio-server/settings/core.html
+> - https://min.io/docs/minio/linux/reference/minio-mc.html
+> - https://registry.hub.docker.com/r/minio/mc
+<br>
 
 ## Docker Compose VS Docker-compose
 
+> [!note]
 > Sources: 
 > - https://forums.docker.com/t/docker-compose-vs-docker-compose/137884
 > - https://docs.docker.com/compose/intro/history/
